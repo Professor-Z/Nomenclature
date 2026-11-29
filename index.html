@@ -14,7 +14,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naming Compounds Trainer: Ionic and Covalent</title>
+<title>Naming Compounds Trainer</title>
 <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -718,14 +718,8 @@
     .cluster.cM { border-color: #94a3b8; background: rgba(148,163,184,0.07); } .cluster.cM .cl-h { background: #cbd5e1; color: #0f172a; }
 
     .pick label .lbl-n { font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 0.74rem; color: #94a3b8; margin-left: 0.4rem; }
-    .drawn { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.9rem; padding: 0.55rem 0.7rem; border-radius: 0.6rem; background: rgba(15,23,42,0.8); border: 1.5px solid rgba(250,204,21,0.75); }
-    .dr-t { flex: 1 1 12rem; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
-    .dr-b { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem; } .dr-b #btn-skip { font-size: 0.72rem; }
-    .dr-l { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; color: #fde047; }
-    .dr-f { font-size: 1.5rem; font-weight: 800; color: #fff; line-height: 1.3; overflow-wrap: anywhere; } .dr-f.nm { font-size: 1.15rem; }
-    .dr-n { font-size: 0.72rem; color: #cbd5e1; }
     .lv-prog { font-size: 0.8rem; color: #cbd5e1; margin: 0.15rem 0 0.1rem; } .lv-prog.fin { color: #fde047; }
-    html.light .drawn { background: #000000; border-color: #ff7428; } html.light .dr-l, html.light .lv-prog.fin { color: #ff8f5a; } html.light .dr-f { color: #ffffff; } html.light .dr-n, html.light .lv-prog { color: #b3c1d5; }
+    html.light .lv-prog.fin { color: #ff8f5a; } html.light .lv-prog { color: #b3c1d5; }
     html.light .pick label .lbl-n { color: #9fadc1; }
 
     /* red is kept for anions: a wrong answer is orange everywhere */
@@ -752,14 +746,30 @@
     .sb-l { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.12em; color: #93c5fd; } .sb-n { font-size: 0.76rem; font-weight: 700; color: #cbd5e1; font-variant-numeric: tabular-nums; }
     .sb-s { margin-left: auto; font-size: 0.76rem; color: #cbd5e1; } .sb-s b { color: #fff; font-size: 0.9rem; } .sb-s.got, .mb, .mast-line { color: #fde047; font-weight: 800; }
     .law-card.mast { border-color: #facc15; } .law-card .mb { letter-spacing: 0.04em; } .law-card.on .mb { color: #fef08a; }
-    .dr-t .pips { margin-top: 0.25rem; } .dr-l em { font-style: normal; color: #fdba74; }
     .lv-prog b { color: #fff; } .mast-line, .set-line { display: block; margin-top: 0.3rem; } .set-line { color: #e5e7eb; } .mast-line { font-size: 0.95rem; }
     html.light .pip { border-color: #7f8fa6; } html.light .pip.clean { background: #18a54c; border-color: #4bb673; color: #000000; } html.light .pip.hint { border-color: #18a54c; color: #4bb673; }
     html.light .pip.miss { background: #ff7428; border-color: #ff8f5a; color: #000000; } html.light .pip.todo.back { border-color: #ff7428; color: #ff8f5a; }
     html.light .pip.now { background: #18a54c; border-color: #18a54c; box-shadow: 0 0 6px rgba(24,165,76,0.7); } html.light .pip.now.back { background: transparent; }
     html.light #set-bar { background: #000000; border-color: #505f74; } html.light .sb-l { color: #81b2ff; } html.light .sb-n, html.light .sb-s { color: #b3c1d5; } html.light .sb-s b, html.light .lv-prog b { color: #ffffff; }
     html.light .sb-s.got, html.light .mb, html.light .mast-line { color: #ff8f5a; } html.light .law-card.mast { border-color: #ff7428; } html.light .law-card.on .mb { color: #000000; }
-    html.light .dr-l em { color: #ff8f5a; } html.light .set-line { color: #cdd8ea; }
+    html.light .set-line { color: #cdd8ea; }
+
+    /* the selected compound: it slides open under the levels of its kind, as in the Lewis and VSEPR simulation */
+    .fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.55s ease, opacity 0.45s ease; }
+    .fold.open { grid-template-rows: 1fr; opacity: 1; }
+    .fold > .fold-in { overflow: hidden; min-height: 0; padding: 0 12px; margin: 0 -12px; }
+    .fold.open > .fold-in { padding-bottom: 12px; margin-bottom: -12px; }
+    #list-fold.open > .fold-in { padding-top: 0.35rem; }
+    .cluster .slot > .fold-in { padding-left: 4px; padding-right: 4px; margin-left: -4px; margin-right: -4px; }
+    .cluster .slot { margin-top: -0.4rem; transition: grid-template-rows 0.55s ease, opacity 0.45s ease, margin 0.55s ease; }
+    .cluster .slot.open { margin: 0.15rem 0 0.2rem; }
+    @media (prefers-reduced-motion: reduce) { .fold, .cluster .slot { transition: none; } }
+    .pk-block { padding-left: 0; padding-right: 0; } .pk-block > label { color: #e5e7eb; } .pk-block .row { margin-top: 0.1rem; }
+    .pk-block #btn-cont1 { margin-left: 0; }
+    #drawn .problem .pf { display: block; font-size: 1.5rem; line-height: 1.35; } #drawn .problem .pw { display: block; }
+    #drawn .problem .pips { margin-top: 0.4rem; }
+    .problem .dn-tag { color: #86efac; } .problem .bk-tag { color: #fdba74; }
+    html.light .pk-block > label { color: #e1e9fc; } html.light .problem .dn-tag { color: #4bb673; } html.light .problem .bk-tag { color: #ff8f5a; }
 
     /* step cards */
     .iq { display: flex; flex-direction: column; gap: 0.3rem; }
@@ -796,12 +806,13 @@
 
     .txt-in.fml { font-size: 1.3rem; letter-spacing: 0.02em; padding: 0.35rem 0.6rem; }
     /* the CHECK button, once there is an answer waiting to be checked */
-    @keyframes pulse-green { 0% { box-shadow: 0 0 12px 4px rgba(24,165,76,0.95), 0 0 0 0 rgba(24,165,76,0.8); } 70% { box-shadow: 0 0 26px 10px rgba(24,165,76,0.9), 0 0 0 18px rgba(24,165,76,0); } 100% { box-shadow: 0 0 12px 4px rgba(24,165,76,0.95), 0 0 0 0 rgba(24,165,76,0); } }
-    .cp-btn.chk.ready:not(:disabled) { background: #facc15; color: #1c1917; outline: 3px solid #fde047; outline-offset: 2px; animation: pulse-cont 1.3s ease-out infinite; }
-    .cp-btn.chk.ready:hover:not(:disabled) { background: #fde047 !important; }
-    html.light .cp-btn.chk.ready:not(:disabled) { background: #18a54c; color: #000000; outline-color: #4bb673; animation: pulse-green 1.3s ease-out infinite; }
-    html.light .cp-btn.chk.ready:hover:not(:disabled) { background: #4bb673 !important; }
-    @media (prefers-reduced-motion: reduce) { .cp-btn.chk.ready:not(:disabled) { animation: none; box-shadow: 0 0 14px 3px rgba(250,204,21,0.7); } html.light .cp-btn.chk.ready:not(:disabled) { animation: none; box-shadow: 0 0 14px 3px rgba(24,165,76,0.7); } }
+    /* once an answer is ready, the guide lights up the CHECK button itself (yellow; bright green in light mode) */
+    .chk.guide { background: #facc15; color: #1c1917; outline: 3px solid #fde047; outline-offset: 2px; animation: pulse-cont 1.3s ease-out infinite; }
+    .chk.guide:hover { background: #fde047 !important; }
+    @keyframes pulse-bgreen { 0% { box-shadow: 0 0 12px 4px rgba(0,142,39,0.95), 0 0 0 0 rgba(0,142,39,0.8); } 70% { box-shadow: 0 0 26px 10px rgba(0,142,39,0.9), 0 0 0 18px rgba(0,142,39,0); } 100% { box-shadow: 0 0 12px 4px rgba(0,142,39,0.95), 0 0 0 0 rgba(0,142,39,0); } }
+    html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide, html.light .chk.guide { background: #008e27; color: #d1eedd; outline: 3px solid #18a54c; outline-offset: 2px; animation: pulse-bgreen 1.3s ease-out infinite; }
+    html.light .cont.guide:hover, html.light #btn-cont1.guide:hover, html.light #btn-cont2.guide:hover, html.light .chk.guide:hover { background: #18a54c !important; }
+    @media (prefers-reduced-motion: reduce) { .chk.guide, html.light .chk.guide, html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide { animation: none; } }
     .q-in .pt-open { margin-left: 0.2rem; }
 
     /* the periodic table */
@@ -926,6 +937,25 @@
     html.light .law-card .lw { color: #cdd8ea; } html.light .law-card.on .lw { color: #000000; }
     html.light .fc-row select.good { border-color: #18a54c; }
     html.light .problem .pf .aq, html.light .sc-opt.on .aq { color: inherit; }
+
+    /* moving from one step to the next: the finished step folds shut first, then the next one opens and its contents fade in */
+    .sec-body, .grp-body { transition: grid-template-rows 0.75s cubic-bezier(0.4, 0, 0.2, 1); }
+    .sec.open > .sec-body { transition-delay: 0.22s; }
+    .sec-in, .grp-in { transition: opacity 0.3s ease; }
+    .sec:not(.open) > .sec-body > .sec-in, .grp:not(.open) > .grp-body > .grp-in { opacity: 0; }
+    .sec.open > .sec-body > .sec-in { transition: opacity 0.55s ease 0.4s; }
+    .grp.cur.open > .grp-body { transition-delay: 0.3s; }
+    .grp.cur.open > .grp-body > .grp-in { transition: opacity 0.55s ease 0.5s; }
+    .grp.done.open > .grp-body > .grp-in { transition: opacity 0.4s ease 0.15s; }
+    .grp { transition: border-color 0.5s ease, opacity 0.5s ease, background-color 0.5s ease; }
+    .q-card { transition: border-color 0.45s ease, box-shadow 0.45s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .rise { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .grp-h .gs > .rise { animation-name: soft-in; animation-delay: 0.25s; }
+    .end.enter { animation: enter 0.7s ease 0.35s both; }
+    @keyframes soft-in { from { opacity: 0; } to { opacity: 1; } }
+    .soft-in { animation: soft-in 0.5s ease both; }
+    @media (prefers-reduced-motion: reduce) { .sec-body, .grp-body, .sec-in, .grp-in, .grp, .q-card { transition: none !important; } .rise, .soft-in, .end.enter { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -937,10 +967,10 @@
         <div id="title-row">
             <div>
                 <div class="t1">Naming Compounds Trainer</div>
-                <div class="t2">Ionic compounds · Binary covalent compounds · From formula to name and back</div>
+                <div class="t2">Ionic compounds · Binary covalent compounds · Acids · From formula to name and back</div>
             </div>
             <div class="row" style="flex-wrap:nowrap">
-                <button id="btn-ref" class="cp-btn o-emerald" type="button" title="Ion charges, the polyatomic ions, Roman numerals and prefixes"><span class="emo">📘</span> REFERENCE</button>
+                <button id="btn-ref" class="cp-btn o-emerald" type="button" title="Ion charges, the polyatomic ions, Roman numerals, prefixes and the acid patterns"><span class="emo">📘</span> REFERENCE</button>
                 <button id="btn-restart" class="cp-btn b-gray" type="button" title="Go back to the first step and choose again">↺ START OVER</button>
             </div>
         </div>
@@ -955,8 +985,20 @@
                         <button type="button" data-v="f2n" title="You are given a formula and you write its name">FORMULA → NAME</button><button type="button" data-v="n2f" title="You are given a name and you write its formula">NAME → FORMULA</button>
                     </div>
                 </div>
-                <div class="pick" id="pk-law"><label><span class="lt">B.</span> KIND OF COMPOUND AND LEVEL <span class="lbl-n">a compound is drawn for you</span></label>
+                <div class="pick" id="pk-law"><label><span class="lt">B.</span> KIND OF COMPOUND AND LEVEL</label>
                     <div id="law-grid" role="group" aria-label="Level"></div>
+                    <div class="mode-note" id="lv-note">Select a level and a compound is chosen for you. You can skip it, or pick a specific one from the full list.</div>
+                </div>
+                <div id="pk-home" hidden>
+                <div class="pick pk-block" id="pk-sc"><label>SELECTED COMPOUND</label>
+                    <div id="drawn"></div>
+                    <div class="row">
+                        <button id="btn-cont1" type="button" class="cp-btn b-blue">CONTINUE →</button>
+                        <button id="btn-skip" type="button" class="cp-btn b-gray" title="Put this compound back and bring up a different one from the same level">↻ SKIP TO ANOTHER</button>
+                        <button id="btn-list" type="button" class="cp-btn o-purple" title="See every compound in this level and pick one yourself" aria-expanded="false"></button>
+                    </div>
+                    <div class="fold" id="list-fold"><div class="fold-in"><div id="sc-list" role="group" aria-label="Compound"></div></div></div>
+                </div>
                 </div>
             </div></div></div>
         </section>
@@ -1027,17 +1069,17 @@
     <div class="modal-card">
         <div class="modal-head"><span>Instructions</span><button data-close aria-label="Close">&times;</button></div>
         <div class="modal-body">
-            <p>This trainer gives you practice going from a chemical <b>formula to its name</b> and from a <b>name to its formula</b>, for ionic compounds and binary covalent compounds. The yellow <b>NEXT STEP</b> bar and the glowing yellow outline always show what to do next.</p>
+            <p>This trainer gives you practice going from a chemical <b>formula to its name</b> and from a <b>name to its formula</b>, for ionic compounds, binary covalent compounds and acids. The yellow <b>NEXT STEP</b> bar and the glowing yellow outline always show what to do next.</p>
             <ol>
-                <li><b>Choose a level.</b> Pick a direction (formula → name, or name → formula), then a level. The simulation selects a compound from that level and shows it to you: press <b>CONTINUE</b>, or <b>SKIP TO ANOTHER</b> to put it back and bring up a different one. Each kind of compound starts easy at Level 1 and adds one new idea per level. <b>MIXED REVIEW</b> puts every kind together, so there the first job is deciding which naming rules apply.
+                <li><b>Choose a level.</b> Pick a direction (formula → name, or name → formula), then a level. The simulation selects a compound from that level and shows it to you: press <b>CONTINUE</b> to start it, <b>SKIP TO ANOTHER</b> to bring up a different one, or <b>SHOW ALL COMPOUNDS</b> to see every compound in the level and pick one yourself. Each kind of compound starts easy at Level 1 and adds one new idea per level. <b>MIXED REVIEW</b> puts every kind together, so there the first job is deciding which naming rules apply.
                     <br><b>Sets.</b> A level is worked in sets of ten compounds, shown as a row of dots. The first sets use the most common compounds; less common ones are brought in later. A compound you answer with a wrong try (or have shown to you) <b>comes back</b> a few problems later for another go.
                     <br><b>Mastery.</b> Answer eight compounds in a row correctly on the first try, without hints, and the level is marked <b>★ MASTERED</b>. You can keep practicing a mastered level for as long as you like.</li>
                 <li><b>Read the problem</b> and choose how much guidance you want.
-                    <br><b>STEP BY STEP:</b> you are led through the reasoning one step at a time: which ions or prefixes are involved, how many of each, and only then the name or formula. The <b>CHECK</b> button starts to glow as soon as you have chosen or typed an answer: press it, then the glowing <b>CONTINUE</b> button.
+                    <br><b>STEP BY STEP:</b> you are led through the reasoning one step at a time: which ions or prefixes are involved, how many of each, and only then the name or formula. As soon as you have chosen or typed an answer, the <b>CHECK</b> button lights up: press it, then the glowing <b>CONTINUE</b> button.
                     <br><b>ON MY OWN:</b> no questions. Type your answer and press <b>CHECK</b>. If it is not right, the feedback tells you what to look at again.</li>
                 <li><b>Work it out.</b> Names are typed in words; capital letters do not matter. Formulas are typed on one line: type <b>Ca(NO3)2</b> and each number turns into a subscript as you type it. In a formula, capital letters <b>do</b> matter (Co is cobalt, CO is carbon monoxide).</li>
             </ol>
-            <p><b>Stuck?</b> Every step has a <b>HINT</b> button (several hints, one at a time) and a button that shows that step worked out, with the reasoning. When a step asks for the charge of an ion, the <b><span class="emo">🧪</span> PERIODIC TABLE</b> button opens a periodic table; its <b>SHOW THE ION CHARGES</b> button reveals the charge of every element that forms one predictable ion. The <b><span class="emo">📘</span> REFERENCE</b> button opens the same table, the table of polyatomic ions, the metals that need Roman numerals and the prefixes.</p>
+            <p><b>Stuck?</b> Every step has a <b>HINT</b> button (several hints, one at a time) and a button that shows that step worked out, with the reasoning. When a step asks for the charge of an ion, the <b><span class="emo">🧪</span> PERIODIC TABLE</b> button opens a periodic table; its <b>SHOW THE ION CHARGES</b> button reveals the charge of every element that forms one predictable ion. The <b><span class="emo">📘</span> REFERENCE</b> button opens the same table, the table of polyatomic ions, the metals that need Roman numerals, the prefixes and the acid patterns.</p>
             <p><b>The workspace</b> (upper right) collects what you have worked out so far: the ions and their charges (cations are always shown in <b>blue</b>, anions in <b>red</b>), how many of each are needed for the charges to cancel, or the prefixes for each element. When you are balancing charges, the <b>+</b> and <b>−</b> buttons add and remove ions.</p>
             <p><b>The atoms window</b> (lower right) shows every atom that a formula stands for, and reads the formula one piece at a time. When you are writing a formula, it shows the atoms in <b>what you have typed</b>, so you can see for yourself what a missing pair of parentheses or a wrong subscript does.</p>
             <p><b>Three things to keep apart:</b> a <b>subscript</b> counts atoms or ions; a <b>superscript</b> is the charge of an ion and is never written in the finished formula of a compound; <b>parentheses</b> go around a polyatomic ion that is taken more than once.</p>
@@ -1145,7 +1187,7 @@
 
 <script>
 'use strict';
-const ACIDS = false;                                          // false in the variation without acid naming: no acid levels, no acids in the mixed review
+const ACIDS = true;                                          // false in the variation without acid naming: no acid levels, no acids in the mixed review
 // ───────────────────────── Small helpers ─────────────────────────
 const $ = id => document.getElementById(id);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -1553,7 +1595,7 @@ function checkName(m, raw) {
 }
 
 // ───────────────────────── App state ─────────────────────────
-const S = { stage: 1, reached: 1, lvl: null, dir: 'f2n', mi: null, mol: null, mode: 'guided', peek: {}, bal: { c: 1, a: 1 } };
+const S = { stage: 1, reached: 1, lvl: null, dir: 'f2n', mi: null, mol: null, mode: 'guided', showList: false, peek: {}, bal: { c: 1, a: 1 } };
 let Q = { hold: null };
 const SC = { correct: 0, first: 0, streak: 0, best: 0 };
 const ALLK = ['type', 'ions', 'ionnames', 'balance', 'paren', 'prefix', 'anion', 'rule', 'name', 'formula', 'own'];
@@ -1806,7 +1848,7 @@ function deckOf(l) {
     D.left = D.left.filter(ok); D.q = D.q.filter(ok); D.retry = (D.retry || []).filter(r => r && ok(r.id)); D.res = Array.isArray(D.res) ? D.res : []; if (D.cur && !ok(D.cur)) D.cur = null;
     return D;
 }
-const saveDeck = () => { try { localStorage.setItem('nomen-ic-sets', JSON.stringify(DECK)); } catch (e) {} };
+const saveDeck = () => { try { localStorage.setItem('nomen-sets', JSON.stringify(DECK)); } catch (e) {} };
 function newSet(D) {                                         // deal the next set: a weighted draw, so that early sets are mostly the common compounds
     if (!D.left.length) { D.left = lvlMols(S.lvl).map(i => MOLS[i].id); D.rounds++; }
     D.setNo++;
@@ -1847,6 +1889,7 @@ function skipOptions() {                                     // what skipping th
     return spare.length ? { D, spare } : D.q.length > 1 ? { D, rotate: true } : null;
 }
 function skipMol() {                                         // put the compound back and bring up a different one
+    if (S.practice) return setMol(draw());                    // a practice run: go back to the compound that is next in the set
     const o = skipOptions(); if (!o) return; const D = o.D;
     if (o.later) { const r = D.retry.find(x => x.id === D.cur); if (r) { r.wait = 2; D.retry = [...D.retry.filter(x => x !== r), r]; } }
     else if (o.spare) { const k = `${S.lvl}|${S.dir}`, sk = (SKIPPED[k] = SKIPPED[k] || new Set()); sk.add(D.cur); let pool = o.spare.filter(id => !sk.has(id)); if (!pool.length) { sk.clear(); pool = o.spare; } D.q[0] = pick(pool); }
@@ -1868,15 +1911,69 @@ function setBarHTML() {
     if (S.practice) return '<span class="sb-l">PRACTICE RUN</span><span class="sb-n">this compound has already been counted</span>';
     return `<span class="sb-l">SET ${D.setNo}</span>${pipsHTML(D)}<span class="sb-n">${D.cur ? `${p.at} of ${p.of}` : D.open ? `${D.res.length} of ${p.of} done` : 'set complete'}</span><span class="sb-s${D.mastered ? ' got' : ''}">${D.mastered ? '★ LEVEL MASTERED' : `first-try streak <b>${D.streak}</b> of ${T}`}</span>`;
 }
+// The level boxes are built once and then only updated, so that what is open can slide instead of being redrawn. The compound that is
+// selected for the student opens inside the box of the kind it belongs to, right under that kind's levels.
+function chooserSync(grid) {
+    if (!grid.children.length) grid.innerHTML = CATS.map(c => `<div class="cluster c${c.key}"><div class="cl-h"><b>${c.code}</b><span>${c.name}</span></div><div class="cl-cards">${c.lv.map(l => `<button type="button" class="law-card" data-law="${l}"><span class="ln">${l === 'M1' ? '' : `Level ${LEVELS[l].n}: `}${LEVELS[l].t}</span><span class="le">${LEVELS[l].s}</span><span class="lw fx">${LEVELS[l].w}</span><span class="lp"></span></button>`).join('')}</div><div class="fold slot"><div class="fold-in"></div></div></div>`).join('');
+    grid.querySelectorAll('.cluster').forEach((cl, ci) => cl.classList.toggle('on', CATS[ci].lv.includes(S.lvl)));
+    grid.querySelectorAll('.law-card').forEach(cd => { const l = cd.dataset.law, on = S.lvl === l, D = deckOf(l), n = lvlMols(l).length;
+        cd.classList.toggle('on', on); cd.classList.toggle('mast', !!D.mastered); cd.setAttribute('aria-pressed', on);
+        cd.querySelector('.lp').innerHTML = `${D.mastered ? '<b class="mb">★ MASTERED</b> · ' : ''}${n - D.left.length} of ${n} done${!D.mastered && D.setNo ? ` · streak ${D.streak} of ${masterAt(l)}` : ''}`; });
+}
+// Put the selected-compound block into the box of kind ci (or close it when ci is -1).
+function placeBlock(grid, block, ci) {
+    const slots = [...grid.querySelectorAll('.slot')], cur = block.parentElement.closest('.slot'), target = ci >= 0 ? slots[ci] : null;
+    const shut = sl => { sl.classList.remove('open'); sl.firstElementChild.inert = true; };
+    if (target && cur !== target) {
+        target.firstElementChild.replaceChildren(block);
+        if (cur) {                                          // the old place keeps a lifeless copy while it slides shut
+            const ghost = block.cloneNode(true); ghost.removeAttribute('id'); ghost.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); ghost.querySelectorAll('.guide').forEach(e => e.classList.remove('guide'));
+            cur.firstElementChild.replaceChildren(ghost); shut(cur); setTimeout(() => { if (ghost.isConnected && !cur.classList.contains('open')) ghost.remove(); }, 900);
+        }
+        void target.offsetHeight;
+    }
+    if (target) { if (!target.classList.contains('open')) foldAt = performance.now(); target.classList.add('open'); target.firstElementChild.inert = false; }
+    else if (cur) shut(cur);
+}
+// Parts of the page open and close by sliding, never by jumping.
+let foldAt = 0, shownMol = null;
+function setFold(id, open) { const f = $(id), was = f.classList.contains('open'); f.classList.toggle('open', open); f.firstElementChild.inert = !open; if (open && !was) foldAt = performance.now(); }
+const smoothTop = el => { if (REDUCED) el.scrollTop = 0; else el.scrollTo({ top: 0, behavior: 'smooth' }); };
 function renderChoose() {
     $('seg-dir').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === S.dir); b.setAttribute('aria-pressed', b.dataset.v === S.dir); });
-    const card = l => { const L = LEVELS[l], n = lvlMols(l).length, D = deckOf(l);
-        return `<button type="button" class="law-card${S.lvl === l ? ' on' : ''}${D.mastered ? ' mast' : ''}" data-law="${l}" aria-pressed="${S.lvl === l}"><span class="ln">${l === 'M1' ? '' : `Level ${L.n}: `}${L.t}</span><span class="le">${L.s}</span><span class="lw fx">${L.w}</span><span class="lp">${D.mastered ? '<b class="mb">★ MASTERED</b> · ' : ''}${n - D.left.length} of ${n} done${!D.mastered && D.setNo ? ` · streak ${D.streak} of ${masterAt(l)}` : ''}</span></button>`; };
-    const drawn = c => { if (!S.mol || !c.lv.includes(S.lvl)) return ''; const D = deckOf(), p = setPos(D), back = D.back && D.cur === S.mol.id;
-        return `<div class="drawn"><div class="dr-t"><span class="dr-l">SELECTED COMPOUND${back ? ' <em>· BACK FOR ANOTHER GO</em>' : ''}</span><span class="dr-f${f2n() ? '' : ' nm'}">${givenH(S.mol)}</span><span class="dr-n">Set ${D.setNo} · compound ${p.at} of ${p.of} · you will write its ${f2n() ? 'name' : 'formula'}</span>${pipsHTML(D)}</div><div class="dr-b"><button type="button" id="btn-skip" class="cp-btn o-purple" title="Put this compound back and bring up a different one"${skipOptions() ? '' : ' disabled'}><span class="emo">🎲</span> SKIP TO ANOTHER</button><button type="button" id="btn-cont1" class="cp-btn b-blue">CONTINUE →</button></div></div>`; };
-    $('law-grid').innerHTML = CATS.map(c => `<div class="cluster c${c.key}${c.lv.includes(S.lvl) ? ' on' : ''}"><div class="cl-h"><b>${c.code}</b><span>${c.name}</span></div><div class="cl-cards">${c.lv.map(card).join('')}</div>${drawn(c)}</div>`).join('');
-    $('sum1').innerHTML = S.mol ? `${f2n() ? 'formula → name' : 'name → formula'} · <b>${givenH(S.mol)}</b>` : '';
+    const m = S.mol, grid = $('law-grid');
+    chooserSync(grid);
+    $('lv-note').style.display = m ? 'none' : '';
+    placeBlock(grid, $('pk-sc'), m ? CATS.findIndex(c => c.lv.includes(S.lvl)) : -1); setFold('list-fold', !!m && S.showList);
+    if (m) {                                                // (when nothing is selected the old contents stay while the box slides shut)
+        const D = deckOf(), p = setPos(D), cur = !S.practice && D.cur === m.id, back = cur && D.back, key = `${m.id}|${S.dir}`, ids = lvlMols(S.lvl), where = mixed() ? 'MIXED REVIEW' : `LEVEL ${LEVELS[S.lvl].n}`;
+        $('drawn').innerHTML = `<div class="problem${shownMol !== key ? ' fade' : ''}"><span class="plbl">${where}${cur ? ` · SET ${D.setNo} · COMPOUND ${p.at} OF ${p.of}` : ''}${back ? ' · <span class="bk-tag">BACK FOR ANOTHER GO</span>' : ''}${cur ? '' : ' · <span class="dn-tag">✓ YOU HAVE COMPLETED THIS ONE · PRACTICE RUN</span>'}</span><span class="pf">${givenH(m)}</span><span class="pw">You will write its <b>${f2n() ? 'name' : 'formula'}</b>.</span>${cur ? pipsHTML(D) : ''}</div>`; shownMol = key;
+        let h = '', last = null;
+        for (const i of ids) {
+            const x = MOLS[i], grp = mixed() ? null : x.grp, dn = !D.left.includes(x.id);
+            if (grp && grp !== last) { h += `<div class="sc-grp">${grp}</div>`; last = grp; }
+            h += `<button type="button" class="sc-opt${S.mi === i ? ' on' : ''}${dn ? ' done' : ''}${f2n() ? '' : ' nm'}" data-sc="${i}" aria-pressed="${S.mi === i}"${dn ? ' title="You have completed this one"' : ''}><span class="mf">${givenH(x)}</span>${dn ? `<span class="mn">${answerH(x)}</span><span class="dn">✓ COMPLETED</span>` : ''}</button>`;
+        }
+        $('sc-list').innerHTML = h;
+        $('btn-list').innerHTML = S.showList ? '▴ HIDE THE LIST' : `☰ SHOW ALL ${ids.length} COMPOUNDS IN ${mixed() ? 'THE MIXED REVIEW' : where}`; $('btn-list').setAttribute('aria-expanded', !!S.showList);
+        $('btn-skip').disabled = !S.practice && !skipOptions();
+    } else shownMol = null;
+    $('btn-cont1').disabled = !m;
+    $('sum1').innerHTML = m ? `${f2n() ? 'formula → name' : 'name → formula'} · <b>${givenH(m)}</b>` : '';
     if ($('set-bar')) $('set-bar').innerHTML = setBarHTML();
+}
+function pickMol(i) {                                        // the student chose a compound from the full list of the level
+    const D = deckOf(), id = MOLS[i].id;
+    if (!D.left.includes(id)) return setMol(i, false, true);                             // already done: a practice run, not counted again
+    if (!D.open || (!D.q.length && !D.retry.length)) newSet(D);
+    if (D.retry.some(r => r.id === id)) { D.cur = id; D.back = true; }                    // one that was due to come back anyway
+    else {
+        if (D.q.includes(id)) D.q = [id, ...D.q.filter(x => x !== id)];                  // already in this set: bring it to the front
+        else if (D.q.length) D.q[0] = id;                                                // otherwise it takes the place of the next compound in the set
+        else D.q.push(id);
+        D.cur = id; D.back = false;
+    }
+    saveDeck(); setMol(i);
 }
 function renderProblem() {
     const m = S.mol; if (!m) { $('problem').innerHTML = ''; $('sum2').innerHTML = ''; return; }
@@ -1885,17 +1982,27 @@ function renderProblem() {
     $('seg-mode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.mode));
     $('mode-note').textContent = own() ? 'No questions: type your answer and press CHECK. The feedback tells you what to look at again, and hints and a worked solution are still there if you need them.' : 'You are led through the reasoning one step at a time, and each step is checked before the next one opens.';
 }
-function setLevel(l) { if (S.lvl === l && S.mol && !S.practice && deckOf().cur === S.mol.id) return; S.lvl = l; setMol(draw()); }
+// After a long list in another box has slid shut, make sure the level that was just selected is still in view.
+function keepLevelInView() {
+    setTimeout(() => {
+        const cd = document.querySelector('#law-grid .law-card.on'), ls = $('lscroll'); if (!cd || S.stage !== 1) return;
+        const inPanel = ls.scrollHeight > ls.clientHeight + 2 && getComputedStyle(ls).overflowY !== 'visible', sc = inPanel ? ls : (document.scrollingElement || document.documentElement), top = inPanel ? ls.getBoundingClientRect().top : 0;
+        if (cd.getBoundingClientRect().top >= top) return;
+        scrollJob++; const y = sc.scrollTop + cd.closest('.cluster').getBoundingClientRect().top - top - 8;
+        if (REDUCED) sc.scrollTop = y; else sc.scrollTo({ top: y, behavior: 'smooth' });
+    }, 700);
+}
+function setLevel(l) { if (S.lvl === l && S.mol && !S.practice && deckOf().cur === S.mol.id) return; const moved = S.lvl !== l; if (moved) S.showList = false; S.lvl = l; setMol(draw()); if (moved) keepLevelInView(); }
 function setMol(i, keepStage, practice) { S.practice = !!practice; S.last = null; S.mi = i; S.mol = MOLS[i]; if (!lvlMols(S.lvl || '').includes(i)) S.lvl = S.mol.lvl; resetProblem(); if (!keepStage) { S.stage = 1; S.reached = 1; } renderAll(); }
-function setDir(d) { if (S.dir === d) return; S.dir = d; try { localStorage.setItem('nomen-ic-dir', d); } catch (e) {} if (S.lvl) return setMol(draw()); renderAll(); }
+function setDir(d) { if (S.dir === d) return; S.dir = d; try { localStorage.setItem('nomen-dir', d); } catch (e) {} if (S.lvl) return setMol(draw()); renderAll(); }
 function goStage(n) {
     if (n > 1 && !S.mol) return;
     S.stage = n; S.reached = Math.max(S.reached, n); S.stageMove = n;
     if (n === 3 && !$('questions').children.length) buildGroups();
     renderAll();
-    const sec = $('sec' + n); if (n !== 2) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 250);
+    const sec = $('sec' + n); if (n !== 2) setTimeout(() => sec.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest' }), 450);
 }
-function startOver() { S.stage = 1; S.reached = 1; S.lvl = null; S.mi = null; S.mol = null; resetProblem(); renderAll(); $('lscroll').scrollTop = 0; }
+function startOver() { S.stage = 1; S.reached = 1; S.lvl = null; S.mi = null; S.mol = null; S.showList = false; resetProblem(); renderAll(); smoothTop($('lscroll')); }
 
 // ───────────────────────── Section 3: the steps ─────────────────────────
 function buildGroups() {
@@ -1909,16 +2016,17 @@ function renderQA() {
         const g = document.querySelector(`.grp[data-g="${k}"]`); if (!g) continue;
         const done = resolved(k) && Q.hold !== k, isCur = k === cur && S.stage === 3, locked = !done && !isCur;
         g.classList.toggle('cur', isCur); g.classList.toggle('done', done); g.classList.toggle('locked', locked); g.classList.toggle('open', isCur || (done && !!S.peek[k]));
-        g.querySelector('.gs').innerHTML = done ? DONE_T[k]() : ''; g.querySelector('.mk').innerHTML = done ? '✓' : locked ? '<span class="emo">🔒</span>' : '';
+        const fresh = done && !Q[k].doneSeen; if (done) Q[k].doneSeen = true;
+        g.querySelector('.gs').innerHTML = done ? `<span${fresh ? ' class="rise"' : ''}>${DONE_T[k]()}</span>` : ''; g.querySelector('.mk').innerHTML = done ? '✓' : locked ? '<span class="emo">🔒</span>' : '';
         g.querySelector('.grp-pad').innerHTML = locked ? '' : CARD[k]();
     }
-    $('end-card').innerHTML = !cur ? endCard() : '';
+    const ec = $('end-card'), endNew = !cur && !ec.innerHTML; ec.innerHTML = !cur ? endCard().replace('class="end enter"', `class="end${endNew ? ' enter' : ''}"`) : '';
     renderRight(); applyGuide(true);
 }
 const cardCls = q => (q.st === 'correct' ? 'right' : q.st === 'revealed' ? 'shown' : q.fb && q.fb.c === 'warn' ? 'warn' : '');
 const wrap = (k, h) => `<div class="q-card ${cardCls(Q[k])}" data-step="${k}">${h}${fbHTML(Q[k])}${helpHTML(k)}</div>`;
 const head = h => `<div class="q-title"><span>${h}</span></div>`;
-const fbHTML = q => (q.fb ? `<div class="fb ${q.fb.c} fade">${q.fb.h}</div>` : '');
+const fbHTML = q => { if (!q.fb) return ''; const fresh = !q.fb.seen; q.fb.seen = true; return `<div class="fb ${q.fb.c}${fresh ? ' rise' : ''}">${q.fb.h}</div>`; };
 const dis = k => (Q[k].st !== 'open' ? 'disabled' : '');
 const answerSig = k => JSON.stringify([Q[k].vals, k === 'balance' ? S.bal : 0]);
 function isReady(k) {                                        // is there a new answer waiting to be checked?
@@ -1928,8 +2036,7 @@ function isReady(k) {                                        // is there a new a
     if (k === 'balance') { const m = S.mol, acid = m.kind === 'acid'; return !!q.touched || S.bal.c * (acid ? 1 : m.C.q) === (acid ? 1 : S.bal.a) * m.A.q; }
     return !!String(v.v || '').trim();
 }
-const syncReady = k => { const b = document.querySelector(`#questions [data-step="${k}"] [data-act="check"]`); if (b) b.classList.toggle('ready', isReady(k)); };
-const checkBtn = (k, note, extra) => `<div class="q-in"><button class="cp-btn b-blue chk${isReady(k) ? ' ready' : ''}" data-act="check" data-k="${k}" ${dis(k)}>CHECK</button>${extra || ''}${note ? `<span class="sf">${note}</span>` : ''}</div>`;
+const checkBtn = (k, note, extra) => `<div class="q-in"><button class="cp-btn b-blue chk" data-act="check" data-k="${k}" ${dis(k)}>CHECK</button>${extra || ''}${note ? `<span class="sf">${note}</span>` : ''}</div>`;
 const ptBtn = '<button type="button" class="cp-btn o-emerald pt-open" data-act="pt" title="Open the periodic table"><span class="emo">🧪</span> PERIODIC TABLE</button>';
 const rule = (lbl, h) => `<div class="rule"><span class="lbl">${lbl}</span>${h}</div>`;
 // a row of answer buttons. instant: one click answers the step; otherwise a click selects and CHECK decides
@@ -2075,8 +2182,10 @@ function solnHTML(k) {
 }
 function helpHTML(k) {
     const q = Q[k], H = hintsFor(k), open = q.st === 'open'; let h = '';
-    if (q.hints) h += `<div class="hints">${H.slice(0, q.hints).map((t, i) => `<div class="hint fade"><b>Hint ${i + 1}.</b> ${t}</div>`).join('')}</div>`;
-    if (q.st === 'revealed' || q.sol) h += `<div class="worked"><div class="sol-h"><span>WORKED SOLUTION</span></div>${solnHTML(k)}</div>`;
+    const seenH = q.hintSeen || 0; q.hintSeen = q.hints;
+    if (q.hints) h += `<div class="hints">${H.slice(0, q.hints).map((t, i) => `<div class="hint${i >= seenH ? ' rise' : ''}"><b>Hint ${i + 1}.</b> ${t}</div>`).join('')}</div>`;
+    const solNow = q.st === 'revealed' || q.sol, solFresh = solNow && !q.solSeen; if (solNow) q.solSeen = true;
+    if (solNow) h += `<div class="worked${solFresh ? ' rise' : ''}"><div class="sol-h"><span>WORKED SOLUTION</span></div>${solnHTML(k)}</div>`;
     if (open) h += `<div class="row help-row"><button class="cp-btn o-yellow" data-act="hint" data-k="${k}" ${q.hints >= H.length ? 'disabled' : ''}><span class="emo">💡</span> HINT (${q.hints}/${H.length})</button><button class="cp-btn o-pink" data-act="show" data-k="${k}">${k === 'own' ? 'SHOW ME THE WORKED SOLUTION' : 'SHOW ME THIS STEP'}</button>${k === 'own' ? ptBtn : ''}<button class="link-btn" data-act="ref"><span class="emo">📘</span> open the reference sheet</button></div>`;
     else {
         if (q.st === 'correct' && !q.sol && (k === 'own' || k === 'name' || k === 'formula')) h += `<div><button class="link-btn" data-act="sol" data-k="${k}">see the worked solution</button></div>`;
@@ -2142,13 +2251,14 @@ const GUIDE_T = { type: 'Decide what kind of compound this is.', ions: 'Choose t
     name: 'Type the name, then press CHECK.', formula: 'Type the formula, then press CHECK.', own: 'Type your answer, then press CHECK.' };
 function nextStep() {
     if (S.stage === 1) {
-        if (!S.mol) return { sel: '#pk-law', text: '<b>1.</b> Choose a direction, then select a level. A compound from that level is drawn for you.' };
-        return { sel: '#btn-cont1', text: `The selected compound is <b>${givenH(S.mol)}</b>. Press CONTINUE, or skip to another one.` };
+        if (!S.mol) return { sel: '#pk-law', text: '<b>1.</b> Choose a direction, then select a level. A compound is chosen for you.' };
+        return { sel: '#btn-cont1', text: '<b>1.</b> A compound has been chosen. Press CONTINUE to read the problem, or SKIP TO ANOTHER for a different one.' };
     }
     if (S.stage === 2) return { sel: '#btn-cont2', text: '<b>2.</b> Read the problem and choose how much guidance you want, then press CONTINUE.' };
     const k = curKey();
     if (k) {
         if (Q.hold === k) return { sel: '#questions [data-act="next"]', text: Q[k].st === 'revealed' ? 'Study the explanation, then press CONTINUE.' : '✓ Correct. Press CONTINUE to go on.' };
+        if (isReady(k) && document.querySelector(`#questions [data-step="${k}"] [data-act="check"]`)) return { sel: `#questions [data-step="${k}"] [data-act="check"]`, text: `<b>3.${stepLetter(k)}.</b> Press CHECK to see whether your answer is right.` };
         return { sel: `#questions [data-step="${k}"]`, text: `<b>3.${stepLetter(k)}.</b> ${GUIDE_T[k]}` };
     }
     const L = S.last;
@@ -2157,13 +2267,14 @@ function nextStep() {
 const REDUCED = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastGuide = '', scrollJob = 0;
 // Scroll slowly until `el` sits just above the bottom edge of the view (the steps panel, or the whole page on a narrow screen).
-function slowReveal(el, delay) {
-    const job = ++scrollJob, DUR = 1700, M = 24;
+function slowReveal(el, delay, dur) {
+    const job = ++scrollJob, DUR = dur || 1700, M = 24;
     setTimeout(() => {
         if (job !== scrollJob || !el.isConnected) return;
         const ls = $('lscroll'), inPanel = ls.contains(el) && ls.scrollHeight > ls.clientHeight + 2 && getComputedStyle(ls).overflowY !== 'visible', sc = inPanel ? ls : (document.scrollingElement || document.documentElement);
         const target = () => { const r = el.getBoundingClientRect(), vb = inPanel ? ls.getBoundingClientRect().bottom : window.innerHeight, vt = inPanel ? ls.getBoundingClientRect().top : 0;
-            return r.bottom > vb - M ? sc.scrollTop + r.bottom - (vb - M) : r.top < vt + M ? sc.scrollTop - (vt + M - r.top) : null; };
+            const up = sc.scrollTop - (vt + M - r.top);                     // an element taller than the view is lined up by its top, never pushed past it
+            return r.bottom > vb - M ? Math.min(sc.scrollTop + r.bottom - (vb - M), r.top > vt + M ? sc.scrollTop + r.top - (vt + M) : sc.scrollTop) : r.top < vt + M ? up : null; };
         const first = target(); if (first === null) return;
         if (REDUCED) { sc.scrollTop = first; return; }
         const start = sc.scrollTop, t0 = performance.now();
@@ -2183,8 +2294,8 @@ function applyGuide(scroll) {
     const key = g.sel + '|' + g.text, moved = S.stageMove; S.stageMove = 0;
     if (scroll && key !== lastGuide && els.length) {
         const t = els[els.length - 1], isCont = /btn-cont1|btn-cont2|data-act="next"/.test(g.sel);
-        if (isCont) { if (moved !== 1) slowReveal(t, moved ? 900 : 150); }
-        else if (S.stage === 3) setTimeout(() => { if (t.isConnected && $('lscroll').contains(t)) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 420);
+        if (isCont) { if (moved !== 1) slowReveal(t, moved ? 900 : performance.now() - foldAt < 200 ? 650 : 150); }      // CONTINUE is glowing: bring it gently into view
+        else if (S.stage === 3) slowReveal(t, /data-act="check"/.test(g.sel) ? 150 : 700, 1100);
         else if (g.sel === '#pk-sc') setTimeout(() => { if (t.isConnected) t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }, 200);     // a level was chosen: bring its list of compounds into view
     }
     lastGuide = key;
@@ -2341,7 +2452,13 @@ function renderMeaning() {
     const r = pic.getBoundingClientRect();
     pic.innerHTML = atomsSVG(v.typed ? typedGroups(v.tokens, kind) : molGroups(m, v.q), r.width, r.height);
 }
-function renderRight() { renderHead(); renderBoard(); renderMeaning(); }
+let boardKey = '';
+function swapIn(el) { if (!el || REDUCED) return; el.classList.remove('soft-in'); void el.offsetWidth; el.classList.add('soft-in'); }
+function renderRight() {
+    renderHead(); renderBoard(); renderMeaning();
+    const key = S.mol ? `${S.mol.id}|${S.dir}|${S.stage}|${curKey()}|${Q.hold || ''}` : '';
+    if (key !== boardKey) { if (boardKey) swapIn($('board')); boardKey = key; }
+}
 function renderAll() {
     for (let n = 1; n <= 3; n++) { const sec = $('sec' + n), ok = n <= S.reached && (n === 1 || !!S.mol); sec.classList.toggle('open', S.stage === n); sec.classList.toggle('lockd', !ok); sec.querySelector('.chev').innerHTML = S.stage === n ? '' : ok ? (n < S.stage ? 'change' : 'open') : '<span class="emo">🔒</span>'; }
     renderChoose(); renderProblem(); renderScore();
@@ -2406,9 +2523,13 @@ function buildReference() {
 
 // ───────────────────────── Wiring ─────────────────────────
 function init() {
-    try { const d = JSON.parse(localStorage.getItem('nomen-ic-sets') || '{}'); if (d && typeof d === 'object' && !Array.isArray(d)) DECK = d; const dr = localStorage.getItem('nomen-ic-dir'); if (dr === 'n2f' || dr === 'f2n') S.dir = dr; } catch (e) {}
+    try { const d = JSON.parse(localStorage.getItem('nomen-sets') || '{}'); if (d && typeof d === 'object' && !Array.isArray(d)) DECK = d; const dr = localStorage.getItem('nomen-dir'); if (dr === 'n2f' || dr === 'f2n') S.dir = dr; } catch (e) {}
     $('seg-dir').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setDir(b.dataset.v); });
-    $('law-grid').addEventListener('click', e => { if (e.target.closest('#btn-cont1')) return goStage(2); if (e.target.closest('#btn-skip')) return skipMol(); const b = e.target.closest('[data-law]'); if (b) setLevel(b.dataset.law); });
+    $('law-grid').addEventListener('click', e => { const b = e.target.closest('[data-law]'); if (b) setLevel(b.dataset.law); });
+    $('btn-cont1').addEventListener('click', () => goStage(2));
+    $('btn-skip').addEventListener('click', skipMol);
+    $('btn-list').addEventListener('click', () => { S.showList = !S.showList; renderChoose(); applyGuide(); });
+    $('sc-list').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) pickMol(+b.dataset.sc); });
     $('btn-cont2').addEventListener('click', () => goStage(3));
     $('seg-mode').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || b.dataset.v === S.mode) return; S.mode = b.dataset.v; resetProblem(); renderAll(); });
     document.querySelectorAll('.sec-h').forEach(h => h.addEventListener('click', () => { const n = +h.dataset.sec; if (n !== S.stage && n <= S.reached && (n === 1 || S.mol)) goStage(n); }));
@@ -2420,9 +2541,9 @@ function init() {
     const startMol = (i, practice) => { setMol(i, true, practice); S.reached = 3; buildGroups(); goStage(3); };
     const typed = el => { const k = el.dataset.in, fml = el.classList.contains('fml');
         if (fml) { const nv = toSubs(el.value); if (nv !== el.value) { const at = el.selectionStart; el.value = nv; try { el.setSelectionRange(at, at); } catch (er) {} } }
-        Q[k].vals[el.dataset.f] = el.value; syncReady(k); if (fml) renderMeaning(); };
+        Q[k].vals[el.dataset.f] = el.value; applyGuide(); if (fml) renderMeaning(); };
     qs.addEventListener('input', e => { if (e.target.dataset.in) typed(e.target); });
-    qs.addEventListener('change', e => { const el = e.target, k = el.dataset.in; if (k) { Q[k].vals[el.dataset.f] = el.value; if (el.tagName === 'SELECT') { delete Q[k].ok[el.dataset.f]; el.classList.remove('good', 'bad'); } syncReady(k); } });
+    qs.addEventListener('change', e => { const el = e.target, k = el.dataset.in; if (k) { Q[k].vals[el.dataset.f] = el.value; if (el.tagName === 'SELECT') { delete Q[k].ok[el.dataset.f]; el.classList.remove('good', 'bad'); } applyGuide(); } });
     qs.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.in && e.target.tagName === 'INPUT') { e.preventDefault(); Q[e.target.dataset.in].vals[e.target.dataset.f] = e.target.value; runCheck(e.target.dataset.in); } });
     const bal = (ion, d) => { if (curKey() !== 'balance' || Q.hold) return; S.bal[ion] = clamp(S.bal[ion] + d, 1, 8); Q.balance.fb = null; Q.balance.touched = true; renderQA(); };
     $('board').addEventListener('click', e => { const b = e.target.closest('[data-act="bal"]'); if (b && !b.disabled) bal(b.dataset.ion, +b.dataset.d); });
@@ -2444,7 +2565,7 @@ function init() {
         else if (a === 'next') goNext();
         else if (a === 'peek') { if (resolved(k) && Q.hold !== k && k !== curKey()) { S.peek[k] = !S.peek[k]; renderQA(); } }
         else if (a === 'goto') { S.lvl = b.dataset.l; startMol(draw()); }
-        else if (a === 'flip') { S.dir = S.dir === 'f2n' ? 'n2f' : 'f2n'; try { localStorage.setItem('nomen-ic-dir', S.dir); } catch (er) {} startMol(draw()); }
+        else if (a === 'flip') { S.dir = S.dir === 'f2n' ? 'n2f' : 'f2n'; try { localStorage.setItem('nomen-dir', S.dir); } catch (er) {} startMol(draw()); }
         else if (a === 'again') { S.mode = own() ? 'guided' : 'own'; startMol(S.mi, true); }
         else if (a === 'choose') setMol(draw());
     });
@@ -2460,8 +2581,8 @@ function init() {
 
     // the divider between the two halves
     const gut = $('gutter'), main = $('main'), save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-    const setSplit = pct => { main.style.setProperty('--split', clamp(pct, 28, 72) + '%'); renderMeaning(); save('nomen-ic-split', clamp(pct, 28, 72)); };
-    try { const sv = +localStorage.getItem('nomen-ic-split'); if (sv) main.style.setProperty('--split', sv + '%'); } catch (e) {}
+    const setSplit = pct => { main.style.setProperty('--split', clamp(pct, 28, 72) + '%'); renderMeaning(); save('nomen-split', clamp(pct, 28, 72)); };
+    try { const sv = +localStorage.getItem('nomen-split'); if (sv) main.style.setProperty('--split', sv + '%'); } catch (e) {}
     const stacked = () => window.matchMedia('(max-width: 920px)').matches;
     const lSync = () => { const off = main.classList.contains('col-left'), bt = $('col-left'); bt.textContent = stacked() ? (off ? '▾ SHOW STEPS PANEL' : '▴ HIDE STEPS PANEL') : (off ? 'SHOW LEFT PANEL' : 'HIDE LEFT PANEL'); bt.setAttribute('aria-expanded', !off); bt.title = off ? 'Bring the panel back' : 'Fold this panel away to give the workspace the whole window'; renderMeaning(); };
     $('col-left').addEventListener('click', () => { main.classList.toggle('col-left'); lSync(); });
@@ -2473,9 +2594,9 @@ function init() {
     // the border between the workspace and the atoms window: drag to resize, buttons to hide either one
     const vg = $('vgutter'), right = $('right');
     const vSync = () => { const t = right.classList.contains('col-top'), b = right.classList.contains('col-bot'); $('col-top').textContent = t ? '▾ SHOW WORKSPACE' : '▴ HIDE WORKSPACE'; $('col-top').setAttribute('aria-expanded', !t); $('col-bot').textContent = b ? '▴ SHOW ATOMS' : '▾ HIDE ATOMS'; $('col-bot').setAttribute('aria-expanded', !b); renderMeaning(); };
-    const setV = pct => { pct = clamp(pct, 22, 80); right.classList.remove('col-top', 'col-bot'); right.style.setProperty('--rt', pct + 'fr'); right.style.setProperty('--rb', (100 - pct) + 'fr'); save('nomen-ic-vsplit', pct); vSync(); };
+    const setV = pct => { pct = clamp(pct, 22, 80); right.classList.remove('col-top', 'col-bot'); right.style.setProperty('--rt', pct + 'fr'); right.style.setProperty('--rb', (100 - pct) + 'fr'); save('nomen-vsplit', pct); vSync(); };
     const vDrag = y => { const r = right.getBoundingClientRect(); if (stacked()) { right.classList.remove('col-top'); right.style.setProperty('--rxh', clamp(y - $('rxn-panel').getBoundingClientRect().top - 11, 300, 1100) + 'px'); vSync(); } else setV((y - r.top) / r.height * 100); };
-    try { const sv = +localStorage.getItem('nomen-ic-vsplit'); if (sv) { right.style.setProperty('--rt', sv + 'fr'); right.style.setProperty('--rb', (100 - sv) + 'fr'); } } catch (e) {}
+    try { const sv = +localStorage.getItem('nomen-vsplit'); if (sv) { right.style.setProperty('--rt', sv + 'fr'); right.style.setProperty('--rb', (100 - sv) + 'fr'); } } catch (e) {}
     vg.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; e.preventDefault(); vg.setPointerCapture(e.pointerId); vg.classList.add('drag'); vg.onpointermove = ev => vDrag(ev.clientY); });
     const vEnd = () => { vg.classList.remove('drag'); vg.onpointermove = null; }; vg.addEventListener('pointerup', vEnd); vg.addEventListener('pointercancel', vEnd);
     vg.addEventListener('dblclick', e => { if (e.target.closest('button')) return; right.style.removeProperty('--rxh'); setV(50); });
@@ -2486,12 +2607,12 @@ function init() {
     if (window.ResizeObserver) { let rt = 0; new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(renderMeaning); }).observe($('mean-pic')); }
 
     $('btn-theme').addEventListener('click', () => setTheme(!document.documentElement.classList.contains('light')));
-    let th = null; try { th = localStorage.getItem('nomen-ic-theme'); } catch (e) {}
+    let th = null; try { th = localStorage.getItem('nomen-theme'); } catch (e) {}
     setTheme(th === 'light');
     for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(ev, () => { scrollJob++; }, { passive: true, capture: true });      // the student takes over: stop any slow scroll
     resetProblem(); renderAll();
 }
-function setTheme(light) { document.documentElement.classList.toggle('light', light); const b = $('btn-theme'); b.innerHTML = light ? '<span class="emo">🌙</span> DARK MODE' : '<span class="emo">☀️</span> LIGHT MODE'; b.setAttribute('aria-pressed', light); b.title = light ? 'Switch to the dark color scheme' : 'Switch to the light color scheme'; try { localStorage.setItem('nomen-ic-theme', light ? 'light' : 'dark'); } catch (e) {} }
+function setTheme(light) { document.documentElement.classList.toggle('light', light); const b = $('btn-theme'); b.innerHTML = light ? '<span class="emo">🌙</span> DARK MODE' : '<span class="emo">☀️</span> LIGHT MODE'; b.setAttribute('aria-pressed', light); b.title = light ? 'Switch to the dark color scheme' : 'Switch to the light color scheme'; try { localStorage.setItem('nomen-theme', light ? 'light' : 'dark'); } catch (e) {} }
 function openModal(id) { $(id).classList.add('open'); const b = $(id).querySelector('.modal-body'); if (b) b.scrollTop = 0; }
 if (typeof document !== 'undefined') init();
 </script>
