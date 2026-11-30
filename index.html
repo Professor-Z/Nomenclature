@@ -14,7 +14,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naming Compounds Trainer</title>
+<title>Naming Compounds Trainer: Ionic and Covalent</title>
 <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -967,10 +967,10 @@
         <div id="title-row">
             <div>
                 <div class="t1">Naming Compounds Trainer</div>
-                <div class="t2">Ionic compounds · Binary covalent compounds · Acids · From formula to name and back</div>
+                <div class="t2">Ionic compounds · Binary covalent compounds · From formula to name and back</div>
             </div>
             <div class="row" style="flex-wrap:nowrap">
-                <button id="btn-ref" class="cp-btn o-emerald" type="button" title="Ion charges, the polyatomic ions, Roman numerals, prefixes and the acid patterns"><span class="emo">📘</span> REFERENCE</button>
+                <button id="btn-ref" class="cp-btn o-emerald" type="button" title="Ion charges, the polyatomic ions, Roman numerals and prefixes"><span class="emo">📘</span> REFERENCE</button>
                 <button id="btn-restart" class="cp-btn b-gray" type="button" title="Go back to the first step and choose again">↺ START OVER</button>
             </div>
         </div>
@@ -1069,7 +1069,7 @@
     <div class="modal-card">
         <div class="modal-head"><span>Instructions</span><button data-close aria-label="Close">&times;</button></div>
         <div class="modal-body">
-            <p>This trainer gives you practice going from a chemical <b>formula to its name</b> and from a <b>name to its formula</b>, for ionic compounds, binary covalent compounds and acids. The yellow <b>NEXT STEP</b> bar and the glowing yellow outline always show what to do next.</p>
+            <p>This trainer gives you practice going from a chemical <b>formula to its name</b> and from a <b>name to its formula</b>, for ionic compounds and binary covalent compounds. The yellow <b>NEXT STEP</b> bar and the glowing yellow outline always show what to do next.</p>
             <ol>
                 <li><b>Choose a level.</b> Pick a direction (formula → name, or name → formula), then a level. The simulation selects a compound from that level and shows it to you: press <b>CONTINUE</b> to start it, <b>SKIP TO ANOTHER</b> to bring up a different one, or <b>SHOW ALL COMPOUNDS</b> to see every compound in the level and pick one yourself. Each kind of compound starts easy at Level 1 and adds one new idea per level. <b>MIXED REVIEW</b> puts every kind together, so there the first job is deciding which naming rules apply.
                     <br><b>Sets.</b> A level is worked in sets of ten compounds, shown as a row of dots. The first sets use the most common compounds; less common ones are brought in later. A compound you answer with a wrong try (or have shown to you) <b>comes back</b> a few problems later for another go.
@@ -1079,7 +1079,7 @@
                     <br><b>ON MY OWN:</b> no questions. Type your answer and press <b>CHECK</b>. If it is not right, the feedback tells you what to look at again.</li>
                 <li><b>Work it out.</b> Names are typed in words; capital letters do not matter. Formulas are typed on one line: type <b>Ca(NO3)2</b> and each number turns into a subscript as you type it. In a formula, capital letters <b>do</b> matter (Co is cobalt, CO is carbon monoxide).</li>
             </ol>
-            <p><b>Stuck?</b> Every step has a <b>HINT</b> button (several hints, one at a time) and a button that shows that step worked out, with the reasoning. When a step asks for the charge of an ion, the <b><span class="emo">🧪</span> PERIODIC TABLE</b> button opens a periodic table; its <b>SHOW THE ION CHARGES</b> button reveals the charge of every element that forms one predictable ion. The <b><span class="emo">📘</span> REFERENCE</b> button opens the same table, the table of polyatomic ions, the metals that need Roman numerals, the prefixes and the acid patterns.</p>
+            <p><b>Stuck?</b> Every step has a <b>HINT</b> button (several hints, one at a time) and a button that shows that step worked out, with the reasoning. When a step asks for the charge of an ion, the <b><span class="emo">🧪</span> PERIODIC TABLE</b> button opens a periodic table; its <b>SHOW THE ION CHARGES</b> button reveals the charge of every element that forms one predictable ion. The <b><span class="emo">📘</span> REFERENCE</b> button opens the same table, the table of polyatomic ions, the metals that need Roman numerals and the prefixes.</p>
             <p><b>The workspace</b> (upper right) collects what you have worked out so far: the ions and their charges (cations are always shown in <b>blue</b>, anions in <b>red</b>), how many of each are needed for the charges to cancel, or the prefixes for each element. When you are balancing charges, the <b>+</b> and <b>−</b> buttons add and remove ions.</p>
             <p><b>The atoms window</b> (lower right) shows every atom that a formula stands for, and reads the formula one piece at a time. When you are writing a formula, it shows the atoms in <b>what you have typed</b>, so you can see for yourself what a missing pair of parentheses or a wrong subscript does.</p>
             <p><b>Three things to keep apart:</b> a <b>subscript</b> counts atoms or ions; a <b>superscript</b> is the charge of an ion and is never written in the finished formula of a compound; <b>parentheses</b> go around a polyatomic ion that is taken more than once.</p>
@@ -1187,7 +1187,7 @@
 
 <script>
 'use strict';
-const ACIDS = true;                                          // false in the variation without acid naming: no acid levels, no acids in the mixed review
+const ACIDS = false;                                          // false in the variation without acid naming: no acid levels, no acids in the mixed review
 // ───────────────────────── Small helpers ─────────────────────────
 const $ = id => document.getElementById(id);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -1848,7 +1848,7 @@ function deckOf(l) {
     D.left = D.left.filter(ok); D.q = D.q.filter(ok); D.retry = (D.retry || []).filter(r => r && ok(r.id)); D.res = Array.isArray(D.res) ? D.res : []; if (D.cur && !ok(D.cur)) D.cur = null;
     return D;
 }
-const saveDeck = () => { try { localStorage.setItem('nomen-sets', JSON.stringify(DECK)); } catch (e) {} };
+const saveDeck = () => { try { localStorage.setItem('nomen-ic-sets', JSON.stringify(DECK)); } catch (e) {} };
 function newSet(D) {                                         // deal the next set: a weighted draw, so that early sets are mostly the common compounds
     if (!D.left.length) { D.left = lvlMols(S.lvl).map(i => MOLS[i].id); D.rounds++; }
     D.setNo++;
@@ -1994,7 +1994,7 @@ function keepLevelInView() {
 }
 function setLevel(l) { if (S.lvl === l && S.mol && !S.practice && deckOf().cur === S.mol.id) return; const moved = S.lvl !== l; if (moved) S.showList = false; S.lvl = l; setMol(draw()); if (moved) keepLevelInView(); }
 function setMol(i, keepStage, practice) { S.practice = !!practice; S.last = null; S.mi = i; S.mol = MOLS[i]; if (!lvlMols(S.lvl || '').includes(i)) S.lvl = S.mol.lvl; resetProblem(); if (!keepStage) { S.stage = 1; S.reached = 1; } renderAll(); }
-function setDir(d) { if (S.dir === d) return; S.dir = d; try { localStorage.setItem('nomen-dir', d); } catch (e) {} if (S.lvl) return setMol(draw()); renderAll(); }
+function setDir(d) { if (S.dir === d) return; S.dir = d; try { localStorage.setItem('nomen-ic-dir', d); } catch (e) {} if (S.lvl) return setMol(draw()); renderAll(); }
 function goStage(n) {
     if (n > 1 && !S.mol) return;
     S.stage = n; S.reached = Math.max(S.reached, n); S.stageMove = n;
@@ -2523,7 +2523,7 @@ function buildReference() {
 
 // ───────────────────────── Wiring ─────────────────────────
 function init() {
-    try { const d = JSON.parse(localStorage.getItem('nomen-sets') || '{}'); if (d && typeof d === 'object' && !Array.isArray(d)) DECK = d; const dr = localStorage.getItem('nomen-dir'); if (dr === 'n2f' || dr === 'f2n') S.dir = dr; } catch (e) {}
+    try { const d = JSON.parse(localStorage.getItem('nomen-ic-sets') || '{}'); if (d && typeof d === 'object' && !Array.isArray(d)) DECK = d; const dr = localStorage.getItem('nomen-ic-dir'); if (dr === 'n2f' || dr === 'f2n') S.dir = dr; } catch (e) {}
     $('seg-dir').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setDir(b.dataset.v); });
     $('law-grid').addEventListener('click', e => { const b = e.target.closest('[data-law]'); if (b) setLevel(b.dataset.law); });
     $('btn-cont1').addEventListener('click', () => goStage(2));
@@ -2565,7 +2565,7 @@ function init() {
         else if (a === 'next') goNext();
         else if (a === 'peek') { if (resolved(k) && Q.hold !== k && k !== curKey()) { S.peek[k] = !S.peek[k]; renderQA(); } }
         else if (a === 'goto') { S.lvl = b.dataset.l; startMol(draw()); }
-        else if (a === 'flip') { S.dir = S.dir === 'f2n' ? 'n2f' : 'f2n'; try { localStorage.setItem('nomen-dir', S.dir); } catch (er) {} startMol(draw()); }
+        else if (a === 'flip') { S.dir = S.dir === 'f2n' ? 'n2f' : 'f2n'; try { localStorage.setItem('nomen-ic-dir', S.dir); } catch (er) {} startMol(draw()); }
         else if (a === 'again') { S.mode = own() ? 'guided' : 'own'; startMol(S.mi, true); }
         else if (a === 'choose') setMol(draw());
     });
@@ -2581,8 +2581,8 @@ function init() {
 
     // the divider between the two halves
     const gut = $('gutter'), main = $('main'), save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-    const setSplit = pct => { main.style.setProperty('--split', clamp(pct, 28, 72) + '%'); renderMeaning(); save('nomen-split', clamp(pct, 28, 72)); };
-    try { const sv = +localStorage.getItem('nomen-split'); if (sv) main.style.setProperty('--split', sv + '%'); } catch (e) {}
+    const setSplit = pct => { main.style.setProperty('--split', clamp(pct, 28, 72) + '%'); renderMeaning(); save('nomen-ic-split', clamp(pct, 28, 72)); };
+    try { const sv = +localStorage.getItem('nomen-ic-split'); if (sv) main.style.setProperty('--split', sv + '%'); } catch (e) {}
     const stacked = () => window.matchMedia('(max-width: 920px)').matches;
     const lSync = () => { const off = main.classList.contains('col-left'), bt = $('col-left'); bt.textContent = stacked() ? (off ? '▾ SHOW STEPS PANEL' : '▴ HIDE STEPS PANEL') : (off ? 'SHOW LEFT PANEL' : 'HIDE LEFT PANEL'); bt.setAttribute('aria-expanded', !off); bt.title = off ? 'Bring the panel back' : 'Fold this panel away to give the workspace the whole window'; renderMeaning(); };
     $('col-left').addEventListener('click', () => { main.classList.toggle('col-left'); lSync(); });
@@ -2594,9 +2594,9 @@ function init() {
     // the border between the workspace and the atoms window: drag to resize, buttons to hide either one
     const vg = $('vgutter'), right = $('right');
     const vSync = () => { const t = right.classList.contains('col-top'), b = right.classList.contains('col-bot'); $('col-top').textContent = t ? '▾ SHOW WORKSPACE' : '▴ HIDE WORKSPACE'; $('col-top').setAttribute('aria-expanded', !t); $('col-bot').textContent = b ? '▴ SHOW ATOMS' : '▾ HIDE ATOMS'; $('col-bot').setAttribute('aria-expanded', !b); renderMeaning(); };
-    const setV = pct => { pct = clamp(pct, 22, 80); right.classList.remove('col-top', 'col-bot'); right.style.setProperty('--rt', pct + 'fr'); right.style.setProperty('--rb', (100 - pct) + 'fr'); save('nomen-vsplit', pct); vSync(); };
+    const setV = pct => { pct = clamp(pct, 22, 80); right.classList.remove('col-top', 'col-bot'); right.style.setProperty('--rt', pct + 'fr'); right.style.setProperty('--rb', (100 - pct) + 'fr'); save('nomen-ic-vsplit', pct); vSync(); };
     const vDrag = y => { const r = right.getBoundingClientRect(); if (stacked()) { right.classList.remove('col-top'); right.style.setProperty('--rxh', clamp(y - $('rxn-panel').getBoundingClientRect().top - 11, 300, 1100) + 'px'); vSync(); } else setV((y - r.top) / r.height * 100); };
-    try { const sv = +localStorage.getItem('nomen-vsplit'); if (sv) { right.style.setProperty('--rt', sv + 'fr'); right.style.setProperty('--rb', (100 - sv) + 'fr'); } } catch (e) {}
+    try { const sv = +localStorage.getItem('nomen-ic-vsplit'); if (sv) { right.style.setProperty('--rt', sv + 'fr'); right.style.setProperty('--rb', (100 - sv) + 'fr'); } } catch (e) {}
     vg.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; e.preventDefault(); vg.setPointerCapture(e.pointerId); vg.classList.add('drag'); vg.onpointermove = ev => vDrag(ev.clientY); });
     const vEnd = () => { vg.classList.remove('drag'); vg.onpointermove = null; }; vg.addEventListener('pointerup', vEnd); vg.addEventListener('pointercancel', vEnd);
     vg.addEventListener('dblclick', e => { if (e.target.closest('button')) return; right.style.removeProperty('--rxh'); setV(50); });
@@ -2607,12 +2607,12 @@ function init() {
     if (window.ResizeObserver) { let rt = 0; new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(renderMeaning); }).observe($('mean-pic')); }
 
     $('btn-theme').addEventListener('click', () => setTheme(!document.documentElement.classList.contains('light')));
-    let th = null; try { th = localStorage.getItem('nomen-theme'); } catch (e) {}
+    let th = null; try { th = localStorage.getItem('nomen-ic-theme'); } catch (e) {}
     setTheme(th === 'light');
     for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(ev, () => { scrollJob++; }, { passive: true, capture: true });      // the student takes over: stop any slow scroll
     resetProblem(); renderAll();
 }
-function setTheme(light) { document.documentElement.classList.toggle('light', light); const b = $('btn-theme'); b.innerHTML = light ? '<span class="emo">🌙</span> DARK MODE' : '<span class="emo">☀️</span> LIGHT MODE'; b.setAttribute('aria-pressed', light); b.title = light ? 'Switch to the dark color scheme' : 'Switch to the light color scheme'; try { localStorage.setItem('nomen-theme', light ? 'light' : 'dark'); } catch (e) {} }
+function setTheme(light) { document.documentElement.classList.toggle('light', light); const b = $('btn-theme'); b.innerHTML = light ? '<span class="emo">🌙</span> DARK MODE' : '<span class="emo">☀️</span> LIGHT MODE'; b.setAttribute('aria-pressed', light); b.title = light ? 'Switch to the dark color scheme' : 'Switch to the light color scheme'; try { localStorage.setItem('nomen-ic-theme', light ? 'light' : 'dark'); } catch (e) {} }
 function openModal(id) { $(id).classList.add('open'); const b = $(id).querySelector('.modal-body'); if (b) b.scrollTop = 0; }
 if (typeof document !== 'undefined') init();
 </script>
